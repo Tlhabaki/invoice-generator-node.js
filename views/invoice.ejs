@@ -1,0 +1,241 @@
+<div class="no-print">
+  <%- include("partials/header.ejs") %>
+</div>
+
+<div class="container my-4">
+
+  <div class="invoice-paper">
+
+    <!-- HEADER -->
+    <div class="row align-items-center mb-4">
+
+      <div class="col-12 col-md-8 text-center text-md-start mb-3 mb-md-0">
+
+        <h2 class="fw-bold mb-1">
+          Invoice
+        </h2>
+
+        <p class="text-muted mb-0">
+          ID:
+          <strong>
+            <%= invoice.invoiceNumber %>
+          </strong>
+        </p>
+
+      </div>
+
+      <div class="col-12 col-md-4 text-center text-md-end">
+
+        <img
+          src="/images/logo.png"
+          alt="Company Logo"
+          class="invoice-logo img-fluid">
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <!-- CUSTOMER -->
+    <div class="row mb-5">
+
+      <div class="col-12 col-md-8 mb-4 mb-md-0">
+
+        <h6 class="fw-bold mb-3">
+          Customer Details
+        </h6>
+
+        <p class="mb-1">
+          <strong><%= invoice.customer %></strong>
+        </p>
+
+        <p class="mb-1">
+          <%= invoice.address %>
+        </p>
+
+        <p class="mb-1">
+          <%= invoice.email %>
+        </p>
+
+        <p class="mb-1">
+          <%= invoice.phone %>
+        </p>
+
+      </div>
+
+      <div class="col-12 col-md-4 text-md-end">
+
+        <h6 class="fw-bold mb-3">
+          Invoice Info
+        </h6>
+
+        <p class="mb-2">
+          <strong>Date:</strong>
+          <%= invoice.date %>
+        </p>
+
+        <p class="mb-0">
+
+          <strong>Status:</strong>
+
+          <span class="badge bg-warning text-dark">
+            <%= invoice.status %>
+          </span>
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+
+      <table class="table table-bordered invoice-table">
+
+        <thead class="table-light">
+
+          <tr>
+
+            <th class="index-column">#</th>
+
+            <th class="description-column">
+              Description
+            </th>
+
+            <th class="qty-column">
+              Qty
+            </th>
+
+            <th class="price-column">
+              Unit Price
+            </th>
+
+            <th class="amount-column">
+              Amount
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <% invoice.items.forEach((item, index) => { %>
+
+            <tr>
+
+              <td>
+                <%= index + 1 %>
+              </td>
+
+              <td class="description-column">
+                <%= item.description %>
+              </td>
+
+              <td class="qty-column">
+                <%= item.qty %>
+              </td>
+
+              <td class="price-column">
+                R <%= item.price %>
+              </td>
+
+              <td class="amount-column">
+                R <%= item.amount %>
+              </td>
+
+            </tr>
+
+          <% }) %>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- NOTES + TOTALS -->
+    <div class="row mt-5">
+
+      <!-- NOTES -->
+      <div class="col-12 col-md-7 mb-4 mb-md-0">
+
+        <h6 class="fw-bold mb-3">
+          Notes & Payment Information
+        </h6>
+
+        <p
+          class="text-muted mb-0"
+          style="white-space: pre-wrap;">
+
+          <%= invoice.notes %>
+
+        </p>
+
+      </div>
+
+      <!-- TOTALS -->
+      <div class="col-12 col-md-5">
+
+        <div class="total-card">
+
+          <div class="d-flex justify-content-between mb-2">
+
+            <span>Subtotal</span>
+
+            <span>
+              R <%= invoice.subtotal %>
+            </span>
+
+          </div>
+
+          <div class="d-flex justify-content-between mb-2">
+
+            <span>Discount</span>
+
+            <span>
+              <%= invoice.discount %>%
+            </span>
+
+          </div>
+
+          <hr>
+
+          <div class="d-flex justify-content-between fw-bold fs-5">
+
+            <span>Total</span>
+
+            <span>
+              R <%= invoice.total %>
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- BUTTON -->
+    <div class="text-center text-md-end mt-5 no-print">
+
+      <button
+        onclick="window.print()"
+        class="btn btn-primary btn-lg print-btn">
+
+        Print Invoice
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="no-print">
+  <%- include("partials/footer.ejs") %>
+</div>
